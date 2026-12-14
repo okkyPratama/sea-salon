@@ -1,0 +1,42 @@
+SEA Salon - photo credits
+
+Service photos used on the landing page (frontend/public/images/).
+Found via Openverse (https://openverse.org). Resized and converted to JPEG; cropped on display.
+
+hair-coloring.jpg  (Hair Coloring)
+  Title:   (untitled)
+  Author:  unknown
+  Source:  https://www.rawpixel.com/image/5944492/free-public-domain-cc0-photo
+  License: CC0 1.0 (public domain dedication) - https://creativecommons.org/publicdomain/zero/1.0/
+
+hair-spa.jpg  (Hair Spa)
+  Title:   Hair Oil Treatment at Hair Salon
+  Author:  geehairimages
+  Source:  https://commons.wikimedia.org/w/index.php?curid=102145785
+  License: CC BY 2.0 - https://creativecommons.org/licenses/by/2.0/
+
+keratin-treatment.jpg  (Keratin Treatment)
+  Title:   Hair conditioner (51213040376)
+  Author:  Hair Spies from US
+  Source:  https://commons.wikimedia.org/w/index.php?curid=133877484
+  License: CC BY 2.0 - https://creativecommons.org/licenses/by/2.0/
+
+smoothing.jpg  (Smoothing)
+  Title:   Hair straighteners (3)
+  Author:  Leomedia
+  Source:  https://commons.wikimedia.org/w/index.php?curid=14497939
+  License: CC0 1.0 (public domain dedication) - https://creativecommons.org/publicdomain/zero/1.0/deed.en/
+
+make-up.jpg  (Make Up)
+  Title:   Makeup Brush
+  Author:  Pawel Kadysz
+  Source:  https://stocksnap.io/photo/makeup-brush-IJSBS0EFPO
+  License: CC0 1.0 (public domain dedication) - https://creativecommons.org/publicdomain/zero/1.0/
+
+body-treatment.jpg  (Body Treatment)
+  Title:   Free back massage spa image
+  Author:  unknown
+  Source:  https://www.rawpixel.com/image/5913670/image-public-domain-people-free
+  License: CC0 1.0 (public domain dedication) - https://creativecommons.org/publicdomain/zero/1.0/
+
+Other images in this folder were part of the original project.
