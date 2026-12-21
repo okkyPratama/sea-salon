@@ -37,7 +37,7 @@ SEA Salon Reservation System is a full-stack web application for a multi-branch 
 - Backend: Node.js, Express.js, TypeScript, node-postgres
 - Database: PostgreSQL 16
 - Authentication: JSON Web Tokens (JWT), bcrypt
-- Deployment: Docker Compose, nginx (serves the frontend and proxies `/api` to the backend)
+- Deployment: Docker Compose, nginx (serves the frontend and proxies `/api` to the backend), or Vercel with Neon Postgres (see [DEPLOY_VERCEL.md](DEPLOY_VERCEL.md))
 
 ## Prerequisites
 - With Docker (recommended): [Docker](https://docs.docker.com/get-docker/) with Docker Compose
@@ -84,12 +84,16 @@ Behind Docker/Vite the API is served under `/api` (e.g. `POST /api/login`). Auth
 ## Project Structure
 ```
 sea-salon/
+├── api/
+│   └── index.ts                # Vercel Function that serves the Express app
 ├── backend/                    # Express.js + TypeScript REST API
 │   ├── src/
-│   │   ├── server.ts           # Routes, validation and business rules
+│   │   ├── app.ts              # Routes, validation and business rules
+│   │   ├── server.ts           # Starts the app as a server (Docker, local)
 │   │   ├── config.ts           # Environment settings (JWT, salon time zone)
 │   │   ├── db.ts               # PostgreSQL connection pool
 │   │   ├── middleware/auth.ts  # JWT authentication and role checks
+│   │   ├── middleware/rateLimit.ts  # Per-IP rate limits (memory or Redis)
 │   │   └── db/
 │   │       ├── schema.sql      # Tables, indexes, admin account
 │   │       └── seed.sql        # Sample branches and services
@@ -105,6 +109,9 @@ sea-salon/
 │   ├── nginx.conf              # nginx config used in the Docker image
 │   └── Dockerfile
 ├── docker-compose.yml          # Runs db + backend + frontend together
+├── vercel.json                 # Vercel build settings and routing
+├── package.json                # npm workspaces (frontend, backend) for Vercel
+├── DEPLOY_VERCEL.md            # How to deploy to Vercel
 └── .env.example
 ```
 
@@ -162,6 +169,10 @@ docker compose exec -T db psql -U postgres -d sea_salon < backend/src/db/seed.sq
 docker compose exec -T db psql -U postgres -d sea_salon -c "ALTER TABLE users DROP CONSTRAINT IF EXISTS users_email_key; CREATE UNIQUE INDEX IF NOT EXISTS users_email_unique ON users (LOWER(email));"
 ```
 Or recreate it from scratch with `docker compose down -v` (this deletes all data).
+
+## Deploying to Vercel
+
+The frontend, the API and a Neon Postgres database can all run on Vercel. See [DEPLOY_VERCEL.md](DEPLOY_VERCEL.md) for the steps.
 
 ## Running Locally (without Docker)
 

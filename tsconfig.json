@@ -1,0 +1,13 @@
+{
+  // Used by Vercel to compile the API function (api/index.ts) and the backend
+  // code it imports. The frontend and backend keep their own tsconfig files.
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "commonjs",
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "strict": true,
+    "skipLibCheck": true
+  },
+  "include": ["api/**/*", "backend/src/**/*"]
+}

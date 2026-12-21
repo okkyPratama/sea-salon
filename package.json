@@ -1,0 +1,13 @@
+{
+  "name": "sea-salon",
+  "private": true,
+  "description": "SEA Salon Reservation System. npm workspaces for the Vercel deployment (see DEPLOY_VERCEL.md); Docker builds each folder on its own.",
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace frontend",
+    "typecheck": "tsc -p . --noEmit"
+  }
+}
